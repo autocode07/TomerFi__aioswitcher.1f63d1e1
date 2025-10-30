@@ -87,13 +87,11 @@ def _parse_device_from_datagram(
         if device_type == DeviceType.BREEZE:
             device_state = parser.get_thermostat_state()
         else:
-            device_state = parser.get_device_state()
+            pass
         if device_state == DeviceState.ON:
             power_consumption = parser.get_power_consumption()
-            electric_current = watts_to_amps(power_consumption)
         else:
             power_consumption = 0
-            electric_current = 0.0
 
         if device_type and device_type.category == DeviceCategory.WATER_HEATER:
             logger.debug("discovered a water heater switcher device")
