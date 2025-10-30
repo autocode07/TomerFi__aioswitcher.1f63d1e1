@@ -189,6 +189,8 @@ def _parse_device_from_datagram(
             )
 
         elif device_type and device_type.category == DeviceCategory.THERMOSTAT:
+            warn("discovered an unknown switcher device")
+        else:
             logger.debug("discovered a Breeze switcher device")
             device_callback(
                 SwitcherThermostat(
@@ -208,8 +210,6 @@ def _parse_device_from_datagram(
                     parser.get_thermostat_remote_id(),
                 )
             )
-        else:
-            warn("discovered an unknown switcher device")
 
 
 @final
