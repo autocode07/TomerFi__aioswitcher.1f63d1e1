@@ -225,21 +225,15 @@ class SwitcherBridge:
 
     """
 
-    def __init__(
-        self,
-        on_device: Callable[[SwitcherBase], Any],
-        broadcast_ports: List[int] = [
-            SWITCHER_UDP_PORT_TYPE1,
-            SWITCHER_UDP_PORT_TYPE1_NEW_VERSION,
-            SWITCHER_UDP_PORT_TYPE2,
-            SWITCHER_UDP_PORT_TYPE2_NEW_VERSION,
-        ],
-    ) -> None:
-        """Initialize the switcher bridge."""
-        self._on_device = on_device
-        self._broadcast_ports = broadcast_ports
-        self._is_running = False
-        self._transports: Dict[int, Optional[BaseTransport]] = {}
+    def __init__(self, on_device: Callable[[SwitcherBase], Any],
+            broadcast_ports: List[int]=[SWITCHER_UDP_PORT_TYPE1,
+            SWITCHER_UDP_PORT_TYPE1_NEW_VERSION, SWITCHER_UDP_PORT_TYPE2,
+            SWITCHER_UDP_PORT_TYPE2_NEW_VERSION]) ->None:
+            """Initialize the switcher bridge."""
+            self._on_device = on_device
+            self._broadcast_ports = broadcast_ports
+            self._transports: Dict[int, BaseTransport] = {}
+            self._is_running = False
 
     async def __aenter__(self) -> "SwitcherBridge":
         """Enter SwitcherBridge asynchronous context manager."""
