@@ -176,7 +176,7 @@ class SwitcherBreezeRemote:
         return list(self.modes_features.keys())
 
     @property
-    def max_temperature(self) -> int:
+    def max_temperature(self) ->int:
         """Getter for Maximum supported temperature."""
         return self._max_temp
 
