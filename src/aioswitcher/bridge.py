@@ -397,14 +397,10 @@ class DatagramParser:
         """Extract the device id from the broadcast message."""
         return hexlify(self.message)[80:82].decode()
 
-    def get_device_state(self) -> DeviceState:
+    def get_device_state(self) ->DeviceState:
         """Extract the device state from the broadcast message."""
-        hex_device_state = hexlify(self.message)[266:268].decode()
-        return (
-            DeviceState.ON
-            if hex_device_state == DeviceState.ON.value
-            else DeviceState.OFF
-        )
+        """TODO: Implement this function"""
+        pass
 
     def get_auto_shutdown(self) -> str:
         """Extract the auto shutdown value from the broadcast message."""
